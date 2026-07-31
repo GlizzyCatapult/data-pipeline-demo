@@ -1,0 +1,17 @@
+# Data Pipeline Configuration
+source:
+  api: github
+  endpoint: /search/repositories
+  params:
+    sort: stars
+    order: desc
+
+filters:
+  min_stars: 50
+  languages: [python, javascript, typescript]
+  exclude_archived: true
+
+output:
+  format: csv
+  charts: true
+  directory: reports/
